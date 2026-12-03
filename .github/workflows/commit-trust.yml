@@ -1,0 +1,34 @@
+name: commit-trust
+
+# Verifies every commit in a pull request against .github/commit-trust.yml,
+# read from the PR's base commit. Runs on pull_request only (never
+# pull_request_target), so fork PRs get a read-only token and no secrets.
+on:
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: commit-trust-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Commit Trust
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read        # read the policy and commit data
+      pull-requests: read   # list the pull request's commits
+    steps:
+      # No checkout: the policy is read from the base commit through the API.
+      - name: Verify commit trust
+        id: commit-trust
+        uses: Posture-Cybersecurity/commit-trust-action@d842be6c3c2847d6e7670ea9ad18a12c3a905f6d # v0.1.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          # Customer-owned GitHub App (Members: read) for organisation membership.
+          github-app-id: ${{ secrets.COMMIT_TRUST_APP_ID }}
+          github-app-installation-id: ${{ secrets.COMMIT_TRUST_INSTALLATION_ID }}
+          github-app-private-key: ${{ secrets.COMMIT_TRUST_APP_PRIVATE_KEY }}
