@@ -1,0 +1,21 @@
+# Commit Trust policy for DitigalWitch/digitalwitchngbank.
+# Read from the pull request's base commit (policy-source: base-ref), so a PR
+# cannot change the policy that evaluates it. Changes here are security-control changes.
+version: 1
+policy:
+  enforcement: enforce
+signatures:
+  required: true
+  accepted_types: [ssh, gpg, smime]
+identity:
+  require_verified_github_identity: true
+  verify_author: true
+  verify_committer: true
+  verify_signer: true
+  allowed_domains:
+    - posture.technology
+domain_verification:
+  required: false
+github_membership:
+  required: true
+  organization: DitigalWitch
