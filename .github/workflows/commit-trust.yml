@@ -25,7 +25,7 @@ jobs:
       # No checkout: the policy is read from the base commit through the API.
       - name: Verify commit trust
         id: commit-trust
-        uses: Posture-Cybersecurity/commit-trust-action@d842be6c3c2847d6e7670ea9ad18a12c3a905f6d # v0.1.0
+        uses: Posture-Cybersecurity/commit-trust-action@1c6077cb26b61f5c14d6257bbfb947195b65665f # v0.2.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           # Customer-owned GitHub App (Members: read) for organisation membership.
